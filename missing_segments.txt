@@ -1,0 +1,136 @@
+================================================================================
+                   CRYPTOCRACKER LAB - MISSING SEGMENTS HINTS
+================================================================================
+
+SEGMENT 1: caesar_encrypt() function
+================================================================================
+def caesar_encrypt(text, shift):
+    result = ""
+    for char in text:
+        if char.isupper():
+            result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))
+        elif char.islower():
+            result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))
+        else:
+            result += char
+    return result
+
+How it works:
+- ord('A') = 65, ord('a') = 97
+- Subtract base to get 0-25
+- Add shift and mod 26 to wrap around
+- Add base back and convert to char
+
+SEGMENT 2: caesar_decrypt() function
+================================================================================
+def caesar_decrypt(text, shift):
+    return caesar_encrypt(text, -shift)
+
+Because decrypting with shift K is same as encrypting with shift -K
+
+SEGMENT 3: brute_force_caesar() function
+================================================================================
+def brute_force_caesar(ciphertext):
+    results = []
+    for shift in range(1, 26):
+        decrypted = caesar_decrypt(ciphertext, shift)
+        results.append((shift, decrypted))
+    return results
+
+SEGMENT 4: frequency_analysis() function
+================================================================================
+def frequency_analysis(text):
+    freq = {}
+    text = text.upper()
+    for char in text:
+        if char.isalpha():
+            if char in freq:
+                freq[char] += 1
+            else:
+                freq[char] = 1
+    return freq
+
+SEGMENT 5: smart_crack() function
+================================================================================
+def smart_crack(ciphertext):
+    freq = frequency_analysis(ciphertext)
+    
+    # Find most common letter
+    most_common = max(freq, key=freq.get)
+    
+    # Calculate shift assuming most common = 'E'
+    shift = (ord(most_common) - ord('E')) % 26
+    
+    decrypted = caesar_decrypt(ciphertext, shift)
+    return shift, decrypted
+
+SEGMENT 6: is_english() function
+================================================================================
+def is_english(text, threshold=0.7):
+    common_words = ['the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 
+                    'have', 'i', 'it', 'for', 'not', 'on', 'with', 'he',
+                    'as', 'you', 'do', 'at', 'this', 'but', 'his', 'by']
+    
+    words = text.lower().split()
+    if not words:
+        return False
+    
+    count = 0
+    for word in words:
+        if word in common_words:
+            count += 1
+    
+    percentage = count / len(words)
+    return percentage >= threshold
+
+SEGMENT 7: vigenere_encrypt() function (Extension)
+================================================================================
+def vigenere_encrypt(text, keyword):
+    result = ""
+    keyword_repeated = ""
+    
+    # Repeat keyword to match text length
+    while len(keyword_repeated) < len(text):
+        keyword_repeated += keyword
+    keyword_repeated = keyword_repeated[:len(text)]
+    
+    for i in range(len(text)):
+        char = text[i]
+        if char.isalpha():
+            shift = ord(keyword_repeated[i].upper()) - ord('A')
+            if char.isupper():
+                result += chr((ord(char) - ord('A') + shift) % 26 + ord('A'))
+            else:
+                result += chr((ord(char) - ord('a') + shift) % 26 + ord('a'))
+        else:
+            result += char
+    
+    return result
+
+================================================================================
+QUICK ASCII REFERENCE
+================================================================================
+A = 65    a = 97
+B = 66    b = 98
+...
+Z = 90    z = 122
+
+Formula: (char_value - base + shift) % 26 + base
+
+================================================================================
+COMMON ENGLISH LETTER FREQUENCIES
+================================================================================
+E = 12.7%    T = 9.1%    A = 8.2%    O = 7.5%    I = 7.0%
+N = 6.7%     S = 6.3%    H = 6.1%    R = 6.0%    D = 4.3%
+
+================================================================================
+TEST CASES FOR DEBUGGING
+================================================================================
+Encrypt "HELLO" with shift 3 → "KHOOR"
+Encrypt "hello" with shift 3 → "khoor"
+Encrypt "Hello World!" with shift 5 → "Mjqqt Btwqi!"
+
+Decrypt "KHOOR" with shift 3 → "HELLO"
+
+Brute force "Wkh" with all shifts → shift 3 gives "The" (English)
+================================================================================

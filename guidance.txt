@@ -1,0 +1,148 @@
+================================================================================
+                   CRYPTOCRACKER LAB - STEP BY STEP TUTORIAL
+================================================================================
+
+STEP 1: UNDERSTAND THE GOAL (5 minutes)
+================================================================================
+You're building a cryptography toolkit that can:
+- ENCRYPT: Hide messages using Caesar cipher
+- DECRYPT: Reveal messages when you know the shift
+- CRACK: Break cipher without knowing the shift
+- ANALYZE: Use letter frequencies to crack smarter
+
+STEP 2: COMPLETE MISSING SEGMENTS (40 minutes)
+================================================================================
+Open main.py and find all # MISSING comments.
+Complete in this order (each builds on previous):
+
+ORDER TO COMPLETE:
+[ ] Segment 1: caesar_encrypt() - The core cipher
+[ ] Segment 2: caesar_decrypt() - Reverse encryption
+[ ] Segment 3: brute_force_caesar() - Try all shifts
+[ ] Segment 4: frequency_analysis() - Count letters
+[ ] Segment 5: smart_crack() - Use frequency
+[ ] Segment 6: is_english() - Detect real words
+[ ] Segment 7: vigenere_encrypt() - Extension
+
+STEP 3: TEST EACH FUNCTION (15 minutes)
+================================================================================
+After completing each segment, test it:
+
+Test Segment 1 (Encryption):
+>>> caesar_encrypt("HELLO", 3)
+Expected: "KHOOR"
+
+Test Segment 2 (Decryption):
+>>> caesar_decrypt("KHOOR", 3)
+Expected: "HELLO"
+
+Test Segment 3 (Brute Force):
+>>> brute_force_caesar("Wkh")
+Should show shift 3 gives "The"
+
+Test Segment 4 (Frequency):
+>>> frequency_analysis("HELLO")
+Expected: {'H':1, 'E':1, 'L':2, 'O':1}
+
+STEP 4: RUN THE PROGRAM (10 minutes)
+================================================================================
+python main.py
+
+Try this sequence:
+1. Option 1 - Encrypt "Python is fun" with shift 5
+2. Option 2 - Decrypt the result with same shift
+3. Option 3 - Brute force crack a message
+4. Option 4 - Smart crack (automatic)
+5. Option 5 - Analyze letter frequencies
+6. Option 6 - Challenge mode (crack 3 messages)
+
+STEP 5: CHALLENGE MODE ANSWERS
+================================================================================
+After cracking, you should get:
+
+Challenge 1 (shift 3): "The quick brown fox jumps over the lazy dog"
+
+Challenge 2 (shift 19): "Hello world this is secure you crack this"
+
+Challenge 3 (shift 13 - ROT13): "The code is as simple as this"
+
+STEP 6: ANSWER QUESTIONNAIRE (15 minutes)
+================================================================================
+1. Open questions.txt
+2. Answer all 9 questions
+3. Save the file
+4. Option 8 in main menu to review
+
+================================================================================
+UNDERSTANDING THE MATH
+================================================================================
+
+ASCII VALUES:
+'A' = 65, 'B' = 66, ..., 'Z' = 90
+'a' = 97, 'b' = 98, ..., 'z' = 122
+
+Caesar shift formula:
+new_char = (old_char - base + shift) % 26 + base
+
+Example: 'H' (72) with shift 3
+1. 72 - 65 = 7
+2. (7 + 3) % 26 = 10
+3. 10 + 65 = 75 which is 'K'
+
+================================================================================
+COMMON MISTAKES & FIXES
+================================================================================
+
+MISTAKE: Encryption changes spaces/punctuation
+FIX: Add else clause to keep non-letters unchanged
+
+MISTAKE: 'Z' wraps to '[' instead of 'A'
+FIX: Use modulo 26: (value + shift) % 26
+
+MISTAKE: Uppercase and lowercase mix
+FIX: Check .isupper() and .islower() separately
+
+MISTAKE: Decryption gives wrong result
+FIX: Remember decrypt is encrypt with negative shift
+
+MISTAKE: Brute force shows gibberish
+FIX: Use is_english() to highlight real words
+
+================================================================================
+EXTENSION CHALLENGES
+================================================================================
+
+EASY:
+- Add ROT13 (shift 13) as a special option
+- Add ability to encrypt/decrypt files
+- Create a "random shift" generator
+
+MEDIUM:
+- Implement letter frequency chart with bars
+- Add support for numbers (shift 0-9)
+- Create a "cipher detector" that guesses shift
+
+HARD:
+- Implement full Vigenère cipher with decryption
+- Add bigram frequency analysis (like 'th', 'he')
+- Create a GUI with tkinter
+
+================================================================================
+QUICK REFERENCE CARD
+================================================================================
+
+ENCRYPT: E(m) = (m + k) mod 26
+DECRYPT: D(c) = (c - k) mod 26
+BRUTE FORCE: Try k = 1 to 25
+FREQUENCY: Most common letter → 'E'
+
+COMMAND LINE SHORTCUTS:
+Option 1 = Encrypt
+Option 2 = Decrypt
+Option 3 = Brute force
+Option 4 = Smart crack
+Option 6 = Challenges
+
+================================================================================
+                    CRACK THE CODE! 🔐
+================================================================================
